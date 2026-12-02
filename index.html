@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="keywords" content="百度地图,百度地图API，百度地图自定义工具，百度地图所见即所得工具" />
+    <meta name="description" content="百度地图API自定义地图，帮助用户在可视化操作下生成百度地图" />
+    <title>百度地图API自定义地图</title>
+    <!--引用百度地图API-->
+    <script type="text/javascript" src="https://api.map.baidu.com/api?v=2.0&ak=YPWc7ddf4fBlVJs2fqtxPmdlAk11Yrzt"></script>
+  </head>
+  
+  <body>
+    <!--百度地图容器-->
+    <div style="width:700px;height:550px;border:#ccc solid 1px;font-size:12px" id="map"></div>
+    <p style="color:red;font-weight:600">地图生成工具基于百度地图JS api v2.0版本开发，使用请申请密匙。
+      <a href="http://developer.baidu.com/map/index.php?title=jspopular/guide/introduction" style="color:#2f83c7" target="_blank">了解如何申请密匙</a>
+      <a href="http://lbsyun.baidu.com/apiconsole/key?application=key" style="color:#2f83c7" target="_blank">申请密匙</a>
+    </p>
+  </body>
+  <script type="text/javascript">
+    //创建和初始化地图函数：
+    function initMap(){
+      createMap();//创建地图
+      setMapEvent();//设置地图事件
+      addMapControl();//向地图添加控件
+      addMapOverlay();//向地图添加覆盖物
+    }
+    function createMap(){ 
+      map = new BMap.Map("map"); 
+      map.centerAndZoom(new BMap.Point(113.695862,34.7764),14);
+    }
+    function setMapEvent(){
+      map.enableScrollWheelZoom();
+      map.enableKeyboard();
+      map.enableDragging();
+      map.enableDoubleClickZoom()
+    }
+    function addClickHandler(target,window){
+      target.addEventListener("click",function(){
+        target.openInfoWindow(window);
+      });
+    }
+    function addMapOverlay(){
+      var markers = [
+        {content:"通过文物了解中华文明的历史延续，增强文化认同和历史责任感。",title:"河南省博物馆",imageOffset: {width:0,height:3},position:{lat:34.794689,lng:113.678689}},
+        {content:"观察传统社会礼俗、邻里生活和民间文化的延续，思考传统文化的现代转化。",title:"城隍庙",imageOffset: {width:0,height:3},position:{lat:34.757325,lng:113.69338}},
+        {content:"认识郑州作为早期商代都邑的重要历史价值，理解保护历史遗迹是当代人的文化责任。",title:"郑州商代遗址",imageOffset: {width:0,height:3},position:{lat:34.756889,lng:113.696857}},
+        {content:"纪念京汉铁路工人大罢工，感悟劳动精神、团结精神和爱国情怀。",title:"郑州二七纪念塔",imageOffset: {width:0,height:3},position:{lat:34.758257,lng:113.673056}},
+        {content:"通过黄帝文化和寻根文化，理解中华民族共同的文化记忆与民族认同。",title:"黄帝故里",imageOffset: {width:0,height:3},position:{lat:34.406129,lng:113.733532}},
+        {content:"理解人与自然和谐共生，增强保护黄河生态环境的责任意识。",title:"黄河博物馆",imageOffset: {width:0,height:3},position:{lat:34.877703,lng:113.684318}},
+        {content:"体现绿色发展理念和生态文明建设。",title:"郑东新区湿地公园",imageOffset: {width:0,height:3},position:{lat:34.784206,lng:113.734119}},
+        {content:"认识先民的生产生活和文明创造，增强保护文化遗产的责任感。",title:"大河村遗址",imageOffset: {width:0,height:3},position:{lat:34.846817,lng:113.710954}}
+      ];
+      for(var index = 0; index < markers.length; index++ ){
+        var point = new BMap.Point(markers[index].position.lng,markers[index].position.lat);
+        var marker = new BMap.Marker(point,{icon:new BMap.Icon("http://api.map.baidu.com/lbsapi/createmap/images/icon.png",new BMap.Size(20,25),{
+          imageOffset: new BMap.Size(markers[index].imageOffset.width,markers[index].imageOffset.height)
+        })});
+        var label = new BMap.Label(markers[index].title,{offset: new BMap.Size(25,5)});
+        var opts = {
+          width: 200,
+          title: markers[index].title,
+          enableMessage: false
+        };
+        var infoWindow = new BMap.InfoWindow(markers[index].content,opts);
+        marker.setLabel(label);
+        addClickHandler(marker,infoWindow);
+        map.addOverlay(marker);
+      };
+    }
+    //向地图添加控件
+    function addMapControl(){
+      var scaleControl = new BMap.ScaleControl({anchor:BMAP_ANCHOR_BOTTOM_LEFT});
+      scaleControl.setUnit(BMAP_UNIT_IMPERIAL);
+      map.addControl(scaleControl);
+      var navControl = new BMap.NavigationControl({anchor:BMAP_ANCHOR_TOP_LEFT,type:BMAP_NAVIGATION_CONTROL_LARGE});
+      map.addControl(navControl);
+      var overviewControl = new BMap.OverviewMapControl({anchor:BMAP_ANCHOR_BOTTOM_RIGHT,isOpen:true});
+      map.addControl(overviewControl);
+    }
+    var map;
+      initMap();
+  </script>
+</html>
